@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nginx Status - Nginx Conf Manager</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1><a href="index.html" style="color:inherit;text-decoration:none">Nginx Conf Manager</a></h1>
+        <div class="header-actions">
+            <a href="index.html" class="btn btn-secondary">Back to Configs</a>
+        </div>
+    </header>
+
+    <main>
+        <div class="status-panel">
+            <div class="status-header">
+                <div class="status-indicator">
+                    <span id="status-dot" class="status-dot status-stopped"></span>
+                    <span id="status-text" class="status-text">Stopped</span>
+                </div>
+                <div class="status-actions">
+                    <button class="btn btn-success" onclick="startNginx()">Start</button>
+                    <button class="btn btn-secondary" onclick="reloadNginx()">Reload</button>
+                    <button class="btn btn-danger" onclick="stopNginx()">Stop</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="log-panel">
+            <div class="log-header">
+                <h3>Operation Logs</h3>
+                <button class="btn btn-small btn-secondary" onclick="clearLogs()">Clear</button>
+            </div>
+            <div id="log-list" class="log-list"></div>
+            <p id="log-empty" class="empty" style="display:none">No logs yet</p>
+        </div>
+    </main>
+
+    <div id="toast" class="toast"></div>
+
+    <script src="status.js"></script>
+</body>
+</html>

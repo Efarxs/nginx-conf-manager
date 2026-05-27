@@ -1,0 +1,3 @@
+conf_dir: D:\phpstudy_pro\Extensions\Nginx1.15.11\conf\vhosts
+listen: ":8080"
+nginx_bin: D:\phpstudy_pro\Extensions\Nginx1.15.11\nginx.exe

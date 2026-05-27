@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nginx Conf Manager</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Nginx Conf Manager</h1>
+        <div class="header-actions">
+            <a href="status.html" class="btn btn-secondary">Nginx Status</a>
+            <button class="btn btn-primary" onclick="showCreateGroupForm()">+ New Config</button>
+        </div>
+    </header>
+
+    <main id="conf-groups"></main>
+
+    <!-- Entry Modal -->
+    <div id="modal-overlay" class="modal-overlay">
+        <div class="modal">
+            <h2 id="modal-title">Add Entry</h2>
+            <form id="entry-form" onsubmit="saveEntry(event)">
+                <input type="hidden" id="edit-conf" value="">
+                <input type="hidden" id="edit-index" value="">
+
+                <div class="form-group" id="group-name-group">
+                    <label for="group-name">Config Name</label>
+                    <input type="text" id="group-name" placeholder="e.g. rpc-services" pattern="[a-zA-Z0-9_-]+">
+                    <small>Used as filename: {name}.conf</small>
+                </div>
+
+                <div class="form-group">
+                    <label>Protocol</label>
+                    <div class="radio-group">
+                        <label class="radio-label">
+                            <input type="radio" name="protocol" value="grpc" checked>
+                            <span>gRPC</span>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="protocol" value="http">
+                            <span>HTTP</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="upstream">Upstream Name</label>
+                    <input type="text" id="upstream" placeholder="e.g. user_rpc" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="server">Server Address</label>
+                    <input type="text" id="server" placeholder="e.g. 192.168.1.10:8080" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="listen">Listen Port</label>
+                    <input type="number" id="listen" min="1" max="65535" placeholder="e.g. 12505" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Custom Headers (Metadata)</label>
+                    <div id="headers-container"></div>
+                    <button type="button" class="btn btn-small" onclick="addHeaderRow()">+ Add Header</button>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast" class="toast"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>

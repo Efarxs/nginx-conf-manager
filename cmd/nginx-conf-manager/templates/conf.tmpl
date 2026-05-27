@@ -1,0 +1,45 @@
+{{- range .Entries}}
+{{- if eq .Protocol "grpc"}}
+upstream {{.Upstream}} {
+  server {{.Server}};  # gRPC 服务地址
+}
+
+server {
+  listen {{.Listen}} http2;
+
+  location / {
+    grpc_pass grpc://{{.Upstream}};
+
+    # 转发 metadata 所依赖的 header
+    grpc_set_header Host $host;
+    grpc_set_header X-Real-IP $remote_addr;
+    grpc_set_header X-Request-ID $request_id;
+{{- range $key, $value := .Headers}}
+
+    grpc_set_header {{$key}} {{$value}};
+{{- end}}
+  }
+}
+{{- else}}
+upstream {{.Upstream}} {
+  server {{.Server}};
+}
+
+server {
+  listen {{.Listen}};
+
+  location / {
+    proxy_pass http://{{.Upstream}};
+
+    proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header X-Request-ID $request_id;
+{{- range $key, $value := .Headers}}
+
+    proxy_set_header {{$key}} {{$value}};
+{{- end}}
+  }
+}
+{{- end}}
+
+{{end -}}

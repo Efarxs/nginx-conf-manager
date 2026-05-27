@@ -1,0 +1,6 @@
+.claude/settings.local.json
+nginx-conf-manager.exe
+bin/nginx-reload.exe
+bin/nginx-start.exe
+bin/nginx-status.exe
+bin/nginx-stop.exe
